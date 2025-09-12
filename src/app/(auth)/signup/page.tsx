@@ -15,7 +15,11 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
-import { formState, registerFormSchema, RegisterFormType } from "@/schema/register.schema";
+import {
+  formState,
+  registerFormSchema,
+  RegisterFormType,
+} from "@/schema/register.schema";
 import { handleRegister } from "@/services/signup.services";
 import { useActionState, useEffect } from "react";
 import { toast } from "sonner";
@@ -63,7 +67,11 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="Enter your name" {...field} />
                 </FormControl>
-                <FormMessage>{action.error?.name?.[0]}</FormMessage>
+                <FormMessage>
+                  {typeof action.error === "string"
+                    ? action.error
+                    : action.error?.name?.[0]}
+                </FormMessage>
               </FormItem>
             )}
           />
@@ -79,7 +87,10 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="Enter your email" {...field} />
                 </FormControl>
-                <FormMessage>{action.error?.email?.[0]}</FormMessage>
+                <FormMessage>  {typeof action.error === "string"
+                    ? action.error
+                    : action.error?.email?.[0]}
+                </FormMessage>
               </FormItem>
             )}
           />
@@ -95,7 +106,9 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="********" {...field} type="password" />
                 </FormControl>
-                <FormMessage>{action.error?.password?.[0]}</FormMessage>
+                <FormMessage>{typeof action.error === "string"
+                    ? action.error
+                    : action.error?.password?.[0]}</FormMessage>
               </FormItem>
             )}
           />
@@ -110,7 +123,9 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="********" {...field} type="password" />
                 </FormControl>
-                <FormMessage>{action.error?.rePassword?.[0]}</FormMessage>
+                <FormMessage>{typeof action.error === "string"
+                    ? action.error
+                    : action.error?.rePassword?.[0]}</FormMessage>
               </FormItem>
             )}
           />
@@ -129,7 +144,9 @@ export default function RegisterPage() {
                     type="tel"
                   />
                 </FormControl>
-                <FormMessage>{action.error?.phone?.[0]}</FormMessage>
+                <FormMessage>{typeof action.error === "string"
+                    ? action.error
+                    : action.error?.phone?.[0]}</FormMessage>
               </FormItem>
             )}
           />
