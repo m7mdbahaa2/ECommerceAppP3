@@ -11,12 +11,25 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useCart } from "@/context/cartContext";
+import { removeUserCart } from "@/services/cart.service";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { toast } from "sonner";
 
 export default function CartPage() {
-  const { cartDetails } = useCart();
+  const { cartDetails, setCartDetails } = useCart();
+
+  async function removeCartItems() {
+    const res = await removeUserCart();
+    if (res?.message === "success") {
+      toast.success("Cart is cleared successfully");
+      setCartDetails(null);
+    } else {
+      toast.error("Failed to clear the cart");
+    }
+  }
+
   return (
     <>
       {cartDetails && (
@@ -58,7 +71,9 @@ export default function CartPage() {
               <Button variant={"outline"}>
                 <Link href="products">return to shop</Link>
               </Button>
-              <Button variant={"destructive"}>Remove All</Button>
+              <Button onClick={removeCartItems} variant={"destructive"}>
+                Remove All
+              </Button>
             </div>
           </section>
           <section>
@@ -72,7 +87,7 @@ export default function CartPage() {
               <ul className="divide-y divide-gray-950">
                 <li className="py-6 flex justify-between">
                   <span>SubTotal:</span>
-                  <span>100 EGP</span>
+                  <span>{cartDetails.data.price} EGP</span>
                 </li>
                 <li className="py-6 flex justify-between">
                   <span>Shipping:</span>
@@ -80,7 +95,7 @@ export default function CartPage() {
                 </li>
                 <li className="py-6 flex justify-between">
                   <span>Total:</span>
-                  <span>100 EGP</span>
+                  <span>{cartDetails.data.price} EGP</span>
                 </li>
               </ul>
               <div className="flex justify-center">
@@ -93,4 +108,3 @@ export default function CartPage() {
     </>
   );
 }
-            

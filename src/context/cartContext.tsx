@@ -1,9 +1,15 @@
-
 import { getUserCart } from "@/services/cart.service";
 import { createContext, useContext, useEffect, useState } from "react";
 import React from "react";
+import { set } from "zod";
 
-const CartContext = createContext({});
+
+interface ICartContext{
+  cartDetails: any;
+  setCartDetails: React.Dispatch<React.SetStateAction<ICartResponse | null>>;
+}
+
+const CartContext = createContext<ICartContext | null>(null);
 
 export function CartContextProvider({
   children,
@@ -21,7 +27,7 @@ export function CartContextProvider({
   }, []);
 
   return (
-    <CartContext.Provider value={{ cartDetails }}>
+    <CartContext.Provider value={{ cartDetails, setCartDetails }}>
       {children}
     </CartContext.Provider>
   );
