@@ -67,11 +67,7 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="Enter your name" {...field} />
                 </FormControl>
-                <FormMessage>
-                  {typeof action.error === "string"
-                    ? action.error
-                    : action.error?.name?.[0]}
-                </FormMessage>
+                <FormMessage>{action.error?.name?.[0]}</FormMessage>
               </FormItem>
             )}
           />
@@ -87,9 +83,9 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="Enter your email" {...field} />
                 </FormControl>
-                <FormMessage>  {typeof action.error === "string"
-                    ? action.error
-                    : action.error?.email?.[0]}
+                <FormMessage>
+                  {" "}
+                  {action.error?.email?.[0]}
                 </FormMessage>
               </FormItem>
             )}
@@ -106,9 +102,9 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="********" {...field} type="password" />
                 </FormControl>
-                <FormMessage>{typeof action.error === "string"
-                    ? action.error
-                    : action.error?.password?.[0]}</FormMessage>
+                <FormMessage>
+                  {action.error?.password?.[0]}
+                </FormMessage>
               </FormItem>
             )}
           />
@@ -123,9 +119,9 @@ export default function RegisterPage() {
                 <FormControl>
                   <Input placeholder="********" {...field} type="password" />
                 </FormControl>
-                <FormMessage>{typeof action.error === "string"
-                    ? action.error
-                    : action.error?.rePassword?.[0]}</FormMessage>
+                <FormMessage>
+                  {action.error?.rePassword?.[0]}
+                </FormMessage>
               </FormItem>
             )}
           />
@@ -144,9 +140,9 @@ export default function RegisterPage() {
                     type="tel"
                   />
                 </FormControl>
-                <FormMessage>{typeof action.error === "string"
-                    ? action.error
-                    : action.error?.phone?.[0]}</FormMessage>
+                <FormMessage>
+                  {action.error?.phone?.[0]}
+                </FormMessage>
               </FormItem>
             )}
           />

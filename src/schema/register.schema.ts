@@ -36,14 +36,13 @@ export const formState = {
 };
 export type formStateType = {
   success: boolean;
-  error:
-    | string
-    | {
-        name?: string[];
-        email?: string[];
-        password?: string[];
-        rePassword?: string[];
-        phone?: string[];
-      };
+  error?: {
+    general?: string;
+    name?: string[];
+    email?: string[];
+    password?: string[];
+    rePassword?: string[];
+    phone?: string[];
+  };
   message: string;
 };
